@@ -3,15 +3,17 @@ import { notFound } from "next/navigation";
 
 const locales = ["en", "es"];
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const locale = await requestLocale;
+export default getRequestConfig(
+  async ({ requestLocale }: { requestLocale: Promise<string | undefined> }) => {
+    const locale = await requestLocale;
 
-  if (!locale || !locales.includes(locale)) {
-    notFound();
-  }
+    if (!locale || !locales.includes(locale)) {
+      notFound();
+    }
 
-  return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
-  };
-});
+    return {
+      locale,
+      messages: (await import(`../../messages/${locale}.json`)).default,
+    };
+  },
+);
